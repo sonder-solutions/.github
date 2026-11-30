@@ -1,6 +1,6 @@
 # `.github` Configuration Repository
 
-This repository contains organization-wide default community health files, issue templates, and profile configurations for **[Your Organization / Username]**.
+This repository contains organization-wide default community health files, issue templates, and profile configurations for **Sonder AI Solutions Limited**.
 
 ## Repository Structure & Resources
 
