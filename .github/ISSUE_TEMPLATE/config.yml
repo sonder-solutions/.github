@@ -1,0 +1,92 @@
+# Maintainer deployment and review policy. These comments describe HUMAN rules;
+# they do not configure automation, permissions, expiry, or semantic validation.
+#
+# DEPLOYMENT PREREQUISITES
+# - Verify the company repository destination and visibility before publishing.
+# - Assign a primary reviewer and backup for each form before opening intake:
+#   QA/engineering for defects/tests, product/repository for requests, and
+#   documentation/repository for documentation corrections. Roles may overlap.
+# - Establish staffed private safety/child-privacy/security and support routes.
+#   Add contact_links only after their real company-owned URLs are verified.
+#   No invented addresses, upstream contacts, or unowned observation inboxes.
+# - Product is deliberately free text until the actual company catalog is known.
+#   Populate a product dropdown only with verified product names.
+# - Labels and assignees are omitted until the target's labels/owners are known.
+#   Provision valid labels before adding static per-form labels. Dropdowns do
+#   not automatically map to labels, priorities, owners, or Project fields.
+#
+# ADMISSION: REQUIRED ANSWERS ARE NOT PROOF
+# - Minimum investigation belongs before ordinary defect/test issue creation.
+#   Submission is provisional, not automatic acceptance or prioritization.
+# - GitHub documents required validation as public-repository-only. Verify the
+#   actual target; do not make sensitive reports public to obtain validation.
+# - Text boxes contain editable, prefilled templates. Nonempty default text can
+#   satisfy required-field checks without edits; reviewers must reject unchanged
+#   prompts as completed answers or evidence. Prefilling is not investigation.
+# - Blank issues remain available to Write/Maintain/Admin users. Apply the same
+#   acceptance policy to form, maintainer-blank, API/CLI, and subsequently edited
+#   reports. YAML cannot enforce reviewer-only admission or protect labels.
+# - There is no general field-observation route or self-approved waiver.
+#   Search existing issues and consolidate matching runs, not unrelated causes.
+#   Support consolidates customer signals before engineering promotion; do not
+#   create one engineering issue per observed event or failed CI job.
+#
+# FORM-SPECIFIC ACCEPTANCE
+# - Defect/test: measurable expected/actual behavior; matching configuration,
+#   runs and artifacts; executed meaningful comparison; appropriate functional,
+#   adverse-input and measurement controls; actual counts including failed and
+#   inconclusive controls; scoped evidence for exclusion/reduced-likelihood
+#   claims; unresolved alternatives; owner and actionable next investigation.
+#   A root cause need not be proven. Unknown/N/A/Not tested cannot waive this.
+# - Exclusions require discriminating tests and exact artifact references.
+#   Absence of a logged event is useful only if detection coverage is validated.
+#   Untested alternatives remain viable: record the constraint and next test,
+#   never invented execution or a quota of easy causes supposedly ruled out.
+# - Request: specific evidence of need, desired outcome/scope, alternatives and
+#   tradeoffs, checkable acceptance criteria, constraints, owner and next action.
+# - Documentation: exact location/version, concrete error/omission, expected
+#   correction, checkable verification reference, owner and next action.
+# - A misfiled defect must meet its defect contract; a request/docs form is not
+#   a bypass. Genuine requests/docs need no unrelated causal experiments.
+# - Record a reviewer comment: decision (standard/approved exception), contract,
+#   evidence checked, unresolved explanations where relevant, owner, next action
+#   and applicable review date. Review new submissions each working day.
+#
+# BOUNDED INCOMPLETE REPORTS AND DIAGNOSTIC EXCEPTIONS
+# - Give one consolidated, specific evidence request. The reporter owns the next
+#   action. Default response window: five working days after that request.
+#   An explicit extension needs an actual owned investigation, not silence.
+# - If unmet and no exception is approved, close as insufficient evidence with
+#   precise reopening criteria. Keep the searchable record and retained evidence.
+#   Matching new evidence can update/reopen it instead of creating duplicates.
+# - Only a maintainer/QA lead approves a diagnostic exception: record why normal
+#   testing is unavailable/unsafe, existing evidence, impact, owner, next action
+#   and review date. A reporter's Not reproducible answer is not approval.
+# - Review exceptions at least weekly and on their due dates. At expiry: accept
+#   normally if the contract is met; renew for a bounded period with progress or
+#   a concrete scheduled test, owner/action/new date; or close with reopening
+#   criteria. Moving the date without progress is not renewal evidence.
+#   Repeated renewal needs an explicit QA-lead priority/resource decision.
+# - Active urgent safety/child-privacy/security incidents bypass these ordinary
+#   investigation and aging rules. Escalate immediately through the staffed
+#   restricted route; the incident owner governs response and resolution.
+#   Never delay escalation or require children, identifying recordings, repeated
+#   harmful interactions, factory resets, unsafe tests, or destructive rollback.
+#
+# EVIDENCE AND FIX VERIFICATION
+# - Sanitize ordinary uploads, including for private repositories. Keep genuinely
+#   sensitive child/household recordings and secrets in separately authenticated,
+#   company-approved storage. Do not promise confidentiality from a media URL.
+# - Retain run IDs, timestamps/clock alignment, configuration/fixture provenance,
+#   exact artifact locations and access/retention owners. Evidence can be a
+#   supported upload OR an approved restricted reference; not necessarily video.
+# - Verify native upload formats before deployment. Audio support in comments
+#   does not imply native form-upload support. Deleting a body/link may not
+#   delete an uploaded file; establish separate retention/deletion procedures.
+# - Before closing a fix, retest the original failing case and retain controls;
+#   compare affected/fixed behavior where feasible and safe; link appropriate
+#   automated/HIL/AI-evaluation regression coverage. Pre-agree stochastic sampling
+#   and acceptance criteria. Do not change assertions merely to make tests pass.
+#
+# This disables the ordinary blank-issue chooser, not maintainer/API bypasses.
+blank_issues_enabled: false

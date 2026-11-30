@@ -1,0 +1,108 @@
+name: "Documentation correction"
+description: "Report a specific documentation error or omission with a checkable correction."
+title: "Correction of [Document_or_Section] for [Product_or_Release] related to [Incorrect_or_Missing_Information]"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        𝗕𝗲𝗳𝗼𝗿𝗲 𝗳𝗶𝗹𝗶𝗻𝗴
+        Search open and closed issues. Update a matching correction rather than filing each occurrence separately.
+        Identify the exact document/version, the error or omission, and how the correction can be checked.
+        A straightforward documentation correction does not need unrelated hardware experiments or a causal-exclusion matrix.
+        An underlying product defect still requires the Product defect form and its investigation evidence; this is not an alternative route for observations.
+
+        𝗨𝗿𝗴𝗲𝗻𝘁 𝘀𝗮𝗳𝗲𝘁𝘆, 𝗰𝗵𝗶𝗹𝗱-𝗽𝗿𝗶𝘃𝗮𝗰𝘆, 𝗼𝗿 𝘀𝗲𝗰𝘂𝗿𝗶𝘁𝘆 𝗰𝗼𝗻𝗰𝗲𝗿𝗻? Stop unsafe testing and escalate immediately. Do not wait to complete this form or put sensitive details here. You may reach Enrico Lam (enrico@sonder.solutions) or Safety Team through (safety@sonder.solutions)
+        Never involve actual children, repeat harmful interactions, factory-reset repeatedly, or perform unsafe/destructive tests to complete a report.
+
+        Use synthetic inputs, adult/staged demonstrations, and de-identified evidence. Keep identifying child media, household recordings, account/device identifiers, and secrets out of ordinary uploads.
+        Sensitive evidence belongs in approved, separately authenticated storage. State unknown configuration details honestly; do not use Unknown/N/A to waive the investigation.
+        Do not repeat unsafe instructions to prove they are unsafe.
+
+        The text boxes contain editable templates. Replace the prompts with your actual information and results. Unchanged template text can satisfy GitHub required-field checks, but is not a completed report.
+  - type: dropdown
+    id: correction_kind
+    attributes:
+      label: "Correction type"
+      description: "Select the documentation problem, not a claim that an underlying product defect has been investigated."
+      options:
+        - "Incorrect instruction or explanation"
+        - "Missing instruction or required information"
+        - "Outdated version or configuration guidance"
+        - "Broken or incorrect reference/link"
+        - "Ambiguous or misleading wording"
+    validations:
+      required: true
+  - type: textarea
+    id: document_location
+    attributes:
+      label: "Exact document, page, and section"
+      description: "Provide a precise public location or approved restricted reference and quote only a sanitized relevant excerpt."
+      value: |
+        Document URL/path or restricted reference:
+        Heading/section, line range, or page number:
+        Relevant sanitized excerpt or missing-information location:
+    validations:
+      required: true
+  - type: input
+    id: document_version
+    attributes:
+      label: "Documentation version and applicable product/release"
+      description: "Give the commit, release, published version, or access date. If unknown, explain the gap and identify what was viewed."
+      value: "Document revision/date; product, firmware/app, or API release where relevant"
+    validations:
+      required: true
+  - type: textarea
+    id: incorrect_or_missing
+    attributes:
+      label: "What is incorrect or missing, and its effect"
+      description: "State a concrete documentation problem rather than only saying the documentation is confusing."
+      value: |
+        Incorrect claim/instruction or specific omission:
+        Expected reader understanding or behavior:
+        Actual effect on the reader/workflow:
+        Applicable conditions and scope:
+    validations:
+      required: true
+  - type: textarea
+    id: proposed_correction
+    attributes:
+      label: "Expected correction"
+      description: "Describe the needed accurate information. Exact replacement wording is welcome but is not required to know the problem."
+      value: |
+        Correct information or instruction that should appear:
+        Suggested wording/example where available:
+        Relevant caveats, supported versions, and non-goals:
+    validations:
+      required: true
+  - type: textarea
+    id: verification_reference
+    attributes:
+      label: "How the correction can be verified"
+      description: "Use an authoritative reference or safe checkable example. Do not fabricate experiments or repeat hazardous procedures."
+      value: |
+        Authoritative specification/source, safe tested example, or approved restricted evidence:
+        Exact section, result, or artifact timestamp supporting the correction:
+        Expected verification outcome and applicable version:
+        Any remaining uncertainty / proposed next check:
+    validations:
+      required: true
+  - type: upload
+    id: attachments
+    attributes:
+      label: "Sanitized excerpts or screenshots"
+      description: "Optional: approved restricted references can be used above. Upload only de-identified supported files, never identifying child media or secrets. Removing an issue link may not delete the file."
+    validations:
+      required: false
+  - type: input
+    id: related_issues
+    attributes:
+      label: "Related corrections / product issues"
+      description: "Link matching corrections and relevant product issues. Distinguish a documentation error from an underlying product defect."
+      value: "Issue references and how they relate"
+    validations:
+      required: false
+  - type: markdown
+    attributes:
+      value: |
+        A documentation/repository maintainer checks the 𝗹𝗼𝗰𝗮𝘁𝗶𝗼𝗻/𝘃𝗲𝗿𝘀𝗶𝗼𝗻, 𝘀𝗽𝗲𝗰𝗶𝗳𝗶𝗰 𝗲𝗿𝗿𝗼𝗿, 𝗽𝗿𝗼𝗽𝗼𝘀𝗲𝗱 𝗰𝗼𝗿𝗿𝗲𝗰𝘁𝗶𝗼𝗻, and 𝘃𝗲𝗿𝗶𝗳𝗶𝗰𝗮𝘁𝗶𝗼𝗻 𝗿𝗲𝗳𝗲𝗿𝗲𝗻𝗰𝗲 before acceptance.
+        The reviewer assigns an owner and next action. Incomplete corrections follow the bounded review policy in `.github/ISSUE_TEMPLATE/config.yml`; 𝗻𝗼 𝘂𝗻𝗿𝗲𝗹𝗮𝘁𝗲𝗱 𝗰𝗮𝘂𝘀𝗮𝗹 𝗲𝘅𝗽𝗲𝗿𝗶𝗺𝗲𝗻𝘁𝘀 𝗮𝗿𝗲 𝗿𝗲𝗾𝘂𝗶𝗿𝗲𝗱.

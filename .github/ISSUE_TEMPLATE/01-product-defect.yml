@@ -1,0 +1,219 @@
+name: "Product defect"
+description: "Report an investigated hardware, firmware, connectivity, app, or AI defect."
+title: "Defect of [Product] related to [Suspected_Trigger] secondary to [Supplymentary_Trigger]"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        𝗕𝗲𝗳𝗼𝗿𝗲 𝗳𝗶𝗹𝗶𝗻𝗴
+        Search open and closed issues. Add matching runs and evidence to an existing issue instead of filing every occurrence.
+        Use this form for a defined failure with an executed reproduction attempt and a meaningful controlled comparison, not an unexplored observation.
+        Submitting the form does not automatically accept the report into the engineering backlog. Root-cause certainty is not required.
+
+        𝗨𝗿𝗴𝗲𝗻𝘁 𝘀𝗮𝗳𝗲𝘁𝘆, 𝗰𝗵𝗶𝗹𝗱-𝗽𝗿𝗶𝘃𝗮𝗰𝘆, 𝗼𝗿 𝘀𝗲𝗰𝘂𝗿𝗶𝘁𝘆 𝗰𝗼𝗻𝗰𝗲𝗿𝗻? Stop unsafe testing and escalate immediately. Do not wait to complete this form or put sensitive details here. You may reach Enrico Lam (enrico@sonder.solutions) or Safety Team through (safety@sonder.solutions)
+        Never involve actual children, repeat harmful interactions, factory-reset repeatedly, or perform unsafe/destructive tests to complete a report.
+
+        Use synthetic inputs, adult/staged demonstrations, and de-identified evidence. Keep identifying child media, household recordings, account/device identifiers, and secrets out of ordinary uploads.
+        Sensitive evidence belongs in approved, separately authenticated storage. State unknown configuration details honestly; do not use Unknown/N/A to waive the investigation.
+
+        The text boxes contain editable templates. Replace the prompts with your actual information and results. Unchanged template text can satisfy GitHub required-field checks, but is not a completed report.
+  - type: input
+    id: product
+    attributes:
+      label: "Product / device family"
+      description: "Give the actual product/model and a stable test-device pseudonym, not a private serial or account identifier."
+      value: "Product/model; test device pseudonym"
+    validations:
+      required: true
+  - type: dropdown
+    id: subsystem
+    attributes:
+      label: "Observed area / suspected subsystem"
+      description: "Select the observed area, not a claim that the root cause is established."
+      options:
+        - "Hardware, sensors, or actuation"
+        - "Firmware or device state"
+        - "On-device AI or speech"
+        - "Cloud AI or conversation"
+        - "Connectivity, pairing, or provisioning"
+        - "Mobile or companion app"
+        - "Backend or device management"
+        - "Cross-component / unknown"
+    validations:
+      required: true
+  - type: dropdown
+    id: impact
+    attributes:
+      label: "Observed impact"
+      description: "This is input to triage, not an automatic priority assignment. Escalate urgent incidents privately."
+      options:
+        - "Core function unavailable"
+        - "Intermittent or degraded function"
+        - "Incorrect AI response or interaction"
+        - "Performance, power, or resource issue"
+        - "Cosmetic or minor usability issue"
+        - "Unknown; explained in expected/actual behavior"
+    validations:
+      required: true
+  - type: dropdown
+    id: execution_mode
+    attributes:
+      label: "Execution mode during the failing run"
+      options:
+        - "On-device only"
+        - "Cloud-connected"
+        - "Hybrid edge and cloud"
+        - "Unknown; explained in configuration"
+    validations:
+      required: true
+  - type: textarea
+    id: configuration
+    attributes:
+      label: "Configuration and test conditions"
+      description: "Identify the configuration used by the cited runs. Mark genuinely irrelevant details N/A with a reason; explain missing versions."
+      value: |
+        Test-device pseudonym and hardware revision:
+        Firmware/build revision; app version and OS:
+        Runtime/model; prompt/policy/configuration version:
+        Cloud deployment/region and test time, where applicable:
+        Fixture/tool/dataset versions:
+        Network topology, transport, and conditions:
+        Power/battery/charging; physical/acoustic setup:
+        Session/initial state; supported non-destructive cleanup:
+        Unknown or not-applicable details and why:
+    validations:
+      required: true
+  - type: textarea
+    id: expected_actual
+    attributes:
+      label: "Expected behavior, observed failure, and failure criterion"
+      description: "Separate observations from explanations. Define what counts as failure, its impact, and the requirement where available."
+      value: |
+        Expected behavior and requirement/reference:
+        Actual observed behavior:
+        Measurable failure criterion and observation window:
+        User impact and affected scope:
+        Confirmed known-good/affected versions or conditions, with run evidence; otherwise state unconfirmed:
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: "Executed reproduction procedure"
+      description: "Describe steps actually attempted, not a proposed experiment. Include safe initial state, exact inputs, timing, and actual counts."
+      value: |
+        Case/run IDs and timestamps:
+        Preconditions and session initialization:
+        Sanitized input or versioned fixture reference:
+        Numbered steps and timing:
+        Actual failures / valid trials:
+        Inconclusive or mistimed attempts, counted separately:
+        Evidence references for these runs:
+    validations:
+      required: true
+  - type: dropdown
+    id: reproducibility
+    attributes:
+      label: "Observed reproducibility"
+      description: "Provide counts above. One captured failure does not waive comparison tests or grant a diagnostic exception."
+      options:
+        - "Failure in every valid trial of this setup"
+        - "Intermittent failure across recorded trials"
+        - "One captured failure; further trials and comparisons recorded"
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: |
+        ## Controlled investigation
+        A functional positive test checks supported behavior. An adverse/invalid-input test checks safe rejection or fallback.
+        A scientific positive control verifies detection of a known-present signal; a negative control checks a known-absent signal.
+        These roles are different: a baseline is not automatically a positive control, and a fault-injection case is not automatically a negative control.
+
+        Change one factor where feasible; name confounders when that is impossible. Retain contradictory results and failed/inconclusive controls.
+        For intermittent or AI behavior, record repetitions and predeclared evaluation criteria; one successful retry or zero failures in a small sample does not prove absence.
+  - type: textarea
+    id: isolation_results
+    attributes:
+      label: "Executed comparison, positive/negative tests, and control results"
+      description: "An ordinary report needs a meaningful executed comparison. Explain genuinely inapplicable checks, not blanket Not tested answers."
+      value: |
+        Hypothesis / testable question:
+        Prediction and what would contradict the preferred explanation:
+        Factor deliberately changed; conditions held fixed; remaining confounders:
+        For EACH executed case: case ID | role | condition/input | predicted result | actual result | failures/valid trials | evidence reference.
+        Include the affected condition and comparator; restore/retest or interleave baseline where state/order effects matter.
+        Include supported-behavior positive tests and safe adverse/invalid-input negative tests where relevant.
+        If relying on a detector/log absence, show known-present and known-absent measurement-control results.
+        Record failed controls, inconclusive/mistimed attempts, and disconfirming results.
+        For AI, include rubric/task criteria, fixture version, conversation state, and sampling settings where available.
+        State constraints and why any check is genuinely inapplicable; do not invent execution.
+    validations:
+      required: true
+  - type: textarea
+    id: alternative_causes
+    attributes:
+      label: "Alternative causes and evidence-backed exclusion reasoning"
+      description: "Challenge the strongest credible competing explanations, not a quota of easy causes. An exclusion or reduced-likelihood claim needs an executed discriminating test and cited evidence."
+      value: |
+        Repeat this entry for each credible alternative:
+        Alternative explanation and why it could cause the symptom:
+        Predicted observation if it were correct; contrasting prediction where useful:
+        Discriminating test actually performed; changed/fixed factors:
+        Actual result and counts; instrument coverage and limitations:
+        Exact supporting run/trace/log lines or recording timestamp:
+        Conclusion: excluded within tested conditions / likelihood reduced / still viable / supported / not tested or inconclusive.
+        Remaining uncertainty and next distinguishing test:
+        If untested, write Not performed, explain the constraint, and name the next test. Do not claim exclusion or invent results/artifacts.
+        Absence of a log event counts only if the measurement would reliably detect it. One cloud generation does not rule out duplicate delivery.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: "Evidence index and what each artifact demonstrates"
+      description: "Cite sanitized uploads or approved restricted references. Bind evidence and exclusion claims to the same configuration and runs."
+      value: |
+        Artifact name or restricted reference; access owner:
+        Claim supported; exact log lines / recording timestamps:
+        Run/case ID; test-device pseudonym; turn/reply/correlation IDs where relevant:
+        UTC timestamps and monotonic intervals/clock offsets when correlating systems:
+        Matching build/model/configuration manifest:
+        Capture initial state, action, and failure; include a matching successful comparator where useful.
+        Retention/expiry or access limits; explain any unavailable evidence to the reviewer:
+    validations:
+      required: true
+  - type: upload
+    id: attachments
+    attributes:
+      label: "Sanitized recordings, screenshots, logs, or traces"
+      description: "Optional: evidence may instead use approved restricted references above. Upload only de-identified supported files; use restricted references for sensitive or unsupported audio. Removing an issue link may not delete the uploaded file."
+    validations:
+      required: false
+  - type: input
+    id: related_issues
+    attributes:
+      label: "Related issues / prior investigation"
+      description: "Link matching reports or relevant prior results. Do not merge different failures solely because symptoms look similar."
+      value: "Issue references and how they relate"
+    validations:
+      required: false
+  - type: textarea
+    id: next_action
+    attributes:
+      label: "Remaining explanations and next action"
+      description: "Give an actionable next step without pretending the root cause is proven. The reviewer confirms acceptance and ownership."
+      value: |
+        What the evidence supports and does not establish:
+        Remaining viable explanations / evidence gaps:
+        Next discriminating test or engineering action:
+        Proposed owner/team and next review date:
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: |
+        𝗥𝗲𝘃𝗶𝗲𝘄, 𝗻𝗼𝘁 𝗮𝘂𝘁𝗼𝗺𝗮𝘁𝗶𝗰 𝗮𝗰𝗰𝗲𝗽𝘁𝗮𝗻𝗰𝗲:
+        A maintainer verifies comparisions, controls, artifact provenance and exclusion reasoning.
+        A failed job or self-declared inability to reproduce does not automatically enters the engineering backlog.
+        The human review policy in `.github/ISSUE_TEMPLATE/config.yml` defubes acceptance, time-bound evidance requests, reviewer-approved exceptions and original-case/control/regression verification before closing a fix.

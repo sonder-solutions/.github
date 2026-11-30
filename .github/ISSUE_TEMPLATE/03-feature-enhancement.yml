@@ -1,0 +1,127 @@
+name: "Feature / enhancement request"
+description: "Propose an evidence-backed feature or enhancement with measurable acceptance criteria."
+title: "Request for [Feature_or_Enhancement] in [Product] to address [User_Problem] under [Relevant_Conditions]"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        𝗕𝗲𝗳𝗼𝗿𝗲 𝗳𝗶𝗹𝗶𝗻𝗴
+        Search open and closed requests. Add new evidence to a matching proposal instead of creating duplicates.
+        Use this form for a new capability or intentional improvement, not an unexplored observation or an existing behavior that violates its requirement.
+        Existing defects belong in the Product defect form with its investigation evidence; choosing a request form does not waive that contract.
+
+        Describe the user need and a checkable outcome. A genuine proposal does not need a fabricated defect experiment or causal-exclusion matrix.
+
+        𝗨𝗿𝗴𝗲𝗻𝘁 𝘀𝗮𝗳𝗲𝘁𝘆, 𝗰𝗵𝗶𝗹𝗱-𝗽𝗿𝗶𝘃𝗮𝗰𝘆, 𝗼𝗿 𝘀𝗲𝗰𝘂𝗿𝗶𝘁𝘆 𝗰𝗼𝗻𝗰𝗲𝗿𝗻? Stop unsafe testing and escalate immediately. Do not wait to complete this form or put sensitive details here. You may reach Enrico Lam (enrico@sonder.solutions) or Safety Team through (safety@sonder.solutions)
+        Never involve actual children, repeat harmful interactions, factory-reset repeatedly, or perform unsafe/destructive tests to complete a report.
+
+        Use synthetic inputs, adult/staged demonstrations, and de-identified evidence. Keep identifying child media, household recordings, account/device identifiers, and secrets out of ordinary uploads.
+        Sensitive evidence belongs in approved, separately authenticated storage. State unknown configuration details honestly; do not use Unknown/N/A to waive the investigation.
+
+        The text boxes contain editable templates. Replace the prompts with your actual information and results. Unchanged template text can satisfy GitHub required-field checks, but is not a completed report.
+  - type: dropdown
+    id: request_kind
+    attributes:
+      label: "Request type"
+      description: "Select whether the request adds a capability or improves an existing one. An existing defect still needs the Product defect form."
+      options:
+        - "New capability"
+        - "Enhancement to an existing capability"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: "User problem and current behavior"
+      description: "Identify a specific user workflow, product/context, limitation, and current workaround. Avoid an unsupported wish list."
+      value: |
+        Product/context and affected user workflow:
+        Current behavior or limitation:
+        Who is affected and in what conditions, without identifying individuals:
+        Existing workaround and its cost/limitations:
+        Why this is a new/improved capability rather than a defect against an existing requirement:
+    validations:
+      required: true
+  - type: textarea
+    id: supporting_evidence
+    attributes:
+      label: "Evidence of need"
+      description: "A documented workflow, constraint, sanitized example, or measured limitation can support a request. Do not invent experiments or expose private customer data."
+      value: |
+        Observation, workflow, requirement, or study/reference:
+        What it demonstrates about the need:
+        Scope/frequency or measured limitation where known; uncertainties:
+        Sanitized artifact or approved restricted reference and relevant timestamp/section:
+    validations:
+      required: true
+  - type: textarea
+    id: desired_outcome
+    attributes:
+      label: "Desired outcome and scope"
+      description: "State the user-visible improvement, not only an implementation preference."
+      value: |
+        Desired capability or behavior:
+        In-scope products, execution modes, and workflows:
+        Explicit non-goals:
+        Proposed owning team / next product or design action:
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives_tradeoffs
+    attributes:
+      label: "Alternatives and tradeoffs"
+      description: "Compare reasonable alternatives, including the current workaround/no change. Distinguish supporting evidence from assumptions."
+      value: |
+        Proposed approach and why:
+        Credible alternatives and current workaround/no change:
+        Benefits, costs, evidence, and uncertainties for each:
+        Why the preferred outcome is justified; what could change that conclusion:
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance_criteria
+    attributes:
+      label: "Measurable acceptance criteria"
+      description: "Describe how the outcome can be verified. For variable AI behavior, define task/rubric and sampling criteria rather than demanding identical prose."
+      value: |
+        User-visible outcome and checkable pass/fail criteria:
+        Relevant configurations and supported inputs:
+        Required safe rejection/fallback behavior where applicable:
+        Verification method / evaluation rubric and sampling plan where applicable:
+        Existing behavior that must not regress:
+    validations:
+      required: true
+  - type: textarea
+    id: constraints
+    attributes:
+      label: "Safety, privacy, offline, and resource constraints"
+      description: "Identify applicable constraints and open questions. Explain genuinely inapplicable details instead of a blanket N/A."
+      value: |
+        Physical/child-safety and privacy constraints:
+        Offline/connected behavior, degraded-network fallback:
+        Hardware/firmware/model/app compatibility:
+        Latency, battery/power, memory/compute, and cloud/resource limits where relevant:
+        Accessibility/usability constraints:
+        Unknown constraints and how they will be resolved:
+    validations:
+      required: true
+  - type: upload
+    id: attachments
+    attributes:
+      label: "Sanitized supporting media or documents"
+      description: "Optional: use approved restricted references for sensitive or unsupported formats. Upload no identifying child recordings or secrets. Removing an issue link may not delete the uploaded file."
+    validations:
+      required: false
+  - type: input
+    id: related_issues
+    attributes:
+      label: "Related requests / existing work"
+      description: "Link matching requests or prior design work. Do not merge unrelated needs solely because proposed solutions look similar."
+      value: "Matching proposals, requirements, or design references"
+    validations:
+      required: false
+  - type: markdown
+    attributes:
+      value: |
+        𝗔 𝗽𝗿𝗼𝗱𝘂𝗰𝘁/𝗿𝗲𝗽𝗼𝘀𝗶𝘁𝗼𝗿𝘆 𝗺𝗮𝗶𝗻𝘁𝗮𝗶𝗻𝗲𝗿 𝗿𝗲𝘃𝗶𝗲𝘄𝘀 𝗲𝘃𝗶𝗱𝗲𝗻𝗰𝗲 𝗼𝗳 𝗻𝗲𝗲𝗱, 𝘀𝗰𝗼𝗽𝗲, 𝗮𝗰𝗰𝗲𝗽𝘁𝗮𝗻𝗰𝗲 𝗰𝗿𝗶𝘁𝗲𝗿𝗶𝗮, 𝗮𝗹𝘁𝗲𝗿𝗻𝗮𝘁𝗶𝘃𝗲𝘀, 𝗮𝗻𝗱 𝗰𝗼𝗻𝘀𝘁𝗿𝗮𝗶𝗻𝘁𝘀 𝗯𝗲𝗳𝗼𝗿𝗲 𝗮𝗰𝗰𝗲𝗽𝘁𝗶𝗻𝗴 𝘁𝗵𝗲 𝗿𝗲𝗾𝘂𝗲𝘀𝘁.
+        𝗙𝗼𝗿𝗺 𝘀𝘂𝗯𝗺𝗶𝘀𝘀𝗶𝗼𝗻 𝗶𝘀 𝗻𝗼𝘁 𝗮𝘂𝘁𝗼𝗺𝗮𝘁𝗶𝗰 𝗽𝗿𝗶𝗼𝗿𝗶𝘁𝗶𝘇𝗮𝘁𝗶𝗼𝗻. 𝗧𝗵𝗲 𝗿𝗲𝘃𝗶𝗲𝘄𝗲𝗿 𝗮𝘀𝘀𝗶𝗴𝗻𝘀 𝗮𝗻 𝗼𝘄𝗻𝗲𝗿 𝗮𝗻𝗱 𝗻𝗲𝘅𝘁 𝗮𝗰𝘁𝗶𝗼𝗻; 𝗶𝗻𝗰𝗼𝗺𝗽𝗹𝗲𝘁𝗲 𝗿𝗲𝗾𝘂𝗲𝘀𝘁𝘀 𝗳𝗼𝗹𝗹𝗼𝘄 𝘁𝗵𝗲 𝗯𝗼𝘂𝗻𝗱𝗲𝗱 𝗿𝗲𝘃𝗶𝗲𝘄 𝗽𝗼𝗹𝗶𝗰𝘆 𝗶𝗻 `.github/ISSUE_TEMPLATE/config.yml`.

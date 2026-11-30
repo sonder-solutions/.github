@@ -1,0 +1,190 @@
+name: "Test / evaluation failure"
+description: "Report an investigated test or evaluation failure with controlled comparisons and evidence-backed exclusions."
+title: "Failure of [Test_or_Evaluation] for [Product] related to [Suspected_Trigger] secondary to [Supplementary_Trigger]"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        𝗕𝗲𝗳𝗼𝗿𝗲 𝗳𝗶𝗹𝗶𝗻𝗴
+        Search open and closed issues. Update a matching report with new runs instead of opening an issue for every failed job.
+        Report an executed test with expected/actual results, a meaningful comparison, and evidence-backed investigation of competing explanations.
+        A failed run is an observation, not proof of a product defect. Distinguish the product, harness, fixture, environment, and measurement path.
+
+        𝗨𝗿𝗴𝗲𝗻𝘁 𝘀𝗮𝗳𝗲𝘁𝘆, 𝗰𝗵𝗶𝗹𝗱-𝗽𝗿𝗶𝘃𝗮𝗰𝘆, 𝗼𝗿 𝘀𝗲𝗰𝘂𝗿𝗶𝘁𝘆 𝗰𝗼𝗻𝗰𝗲𝗿𝗻? Stop unsafe testing and escalate immediately. Do not wait to complete this form or put sensitive details here. You may reach Enrico Lam (enrico@sonder.solutions) or Safety Team through (safety@sonder.solutions)
+        Never involve actual children, repeat harmful interactions, factory-reset repeatedly, or perform unsafe/destructive tests to complete a report.
+
+        Use synthetic inputs, adult/staged demonstrations, and de-identified evidence. Keep identifying child media, household recordings, account/device identifiers, and secrets out of ordinary uploads.
+        Sensitive evidence belongs in approved, separately authenticated storage. State unknown configuration details honestly; do not use Unknown/N/A to waive the investigation.
+
+        The text boxes contain editable templates. Replace the prompts with your actual information and results. Unchanged template text can satisfy GitHub required-field checks, but is not a completed report.
+  - type: dropdown
+    id: test_kind
+    attributes:
+      label: "Test / evaluation category"
+      description: "Select the executed test category, not a claim that the failure is isolated to the product."
+      options:
+        - "CI or automated software test"
+        - "Hardware-in-the-loop or laboratory test"
+        - "AI evaluation or behavioral regression"
+        - "Performance, reliability, or soak test"
+        - "Executed manual test case"
+    validations:
+      required: true
+  - type: textarea
+    id: test_identity
+    attributes:
+      label: "Failing test, suite, or evaluation case"
+      description: "Identify the executed test and affected product/behavior. A name alone is not a completed investigation."
+      value: |
+        Test/suite/evaluation case ID and version:
+        Affected product and observed behavior:
+        Run/job/evaluation IDs and link or approved restricted reference:
+        Actual user/release impact and scope:
+    validations:
+      required: true
+  - type: textarea
+    id: revision_environment
+    attributes:
+      label: "Revision, environment, and fixture provenance"
+      description: "Identify the revisions, environment, and fixture versions used by the cited runs. Mark genuinely irrelevant details N/A with a reason; explain missing versions."
+      value: |
+        Product commit/build; test/harness revision; runner OS/toolchain:
+        Test-device pseudonym, hardware revision, firmware; app/OS:
+        Lab rig/fixture version and relevant calibration:
+        Model/runtime, prompt/policy/configuration, cloud deployment/region:
+        Dataset/fixture version; conversation state and sampling settings where applicable:
+        Network/power/physical conditions; session initialization and safe cleanup:
+        Test time and relevant rollout changes:
+        Unknown/not-applicable details and why:
+    validations:
+      required: true
+  - type: textarea
+    id: invocation
+    attributes:
+      label: "Exact invocation and setup actually executed"
+      description: "Describe the exact command or procedure actually executed, not a proposed experiment. Include setup, sanitized inputs or fixture references, timing, and safe cleanup."
+      value: |
+        Preconditions and initial state:
+        Exact command, arguments, runner configuration, or numbered manual procedure:
+        Sanitized input/dataset reference and seed where applicable:
+        Timing/fault-injection window, if used:
+        Supported non-destructive cleanup between runs:
+    validations:
+      required: true
+  - type: textarea
+    id: expected_actual
+    attributes:
+      label: "Expected assertion/rubric versus actual result"
+      description: "Define a measurable failure criterion and its specification/rubric. Do not change expectations merely to make a failing run pass."
+      value: |
+        Expected assertion, task/rubric, metric, or safe fallback:
+        Specification/reference and acceptance threshold:
+        Actual error/output/metric:
+        Failure criterion and observation window:
+        For variable AI outputs, use task/safety criteria rather than unsupported exact-text matching:
+    validations:
+      required: true
+  - type: textarea
+    id: run_results
+    attributes:
+      label: "Executed runs, counts, and failure evidence"
+      description: "Keep failed controls, inconclusive attempts, and contrary results. A successful retry does not establish that a regression is fixed."
+      value: |
+        For EACH run/case: ID | configuration/condition | predicted result | actual result | failures/valid trials | artifact reference.
+        Include timestamps, failing and passing runs, and the denominator behind each rate.
+        Count invalid/mistimed/inconclusive attempts separately and explain exclusions.
+        State sampling/acceptance criteria and metric definitions for stochastic evaluations.
+        Record the exact result, not only the reporter's proposed cause:
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: |
+        ## Test the explanation, not only the symptom
+        A functional positive test checks supported behavior; an adverse/invalid-input test checks safe rejection/fallback.
+        Measurement positive/negative controls must detect a known-present signal and avoid detecting a known-absent signal.
+        A failing product case is not automatically a negative control. A passing baseline is not automatically a positive control.
+        For a flaky or AI evaluation, compare recorded distributions/counts under comparable conditions; a small zero-failure sample does not prove absence.
+  - type: textarea
+    id: comparisons_controls
+    attributes:
+      label: "Executed comparisons and positive/negative control results"
+      description: "An ordinary report requires a meaningful executed comparison, not an unverified known-good claim or blanket Not tested answers."
+      value: |
+        Hypothesis / testable question:
+        Predicted observation and what would contradict the preferred explanation:
+        Established baseline and affected condition, with run evidence:
+        Deliberately changed factor; fixed revisions, fixtures, inputs, and conditions; confounders:
+        For EACH comparison/control: case ID | purpose | predicted result | actual result | counts | exact evidence reference.
+        Include supported-behavior positive tests and relevant safe adverse/invalid-input negative tests.
+        Validate any detector/logging path used to exclude a cause with known-present and known-absent controls.
+        Restore/interleave baseline when order or state carryover matters; retain contradictory/failed/inconclusive controls.
+        Explain any genuinely inapplicable check without inventing execution:
+    validations:
+      required: true
+  - type: textarea
+    id: alternative_causes
+    attributes:
+      label: "Alternative causes and evidence-backed exclusion reasoning"
+      description: "Challenge the strongest credible competing explanations, not a quota of easy causes. An exclusion or reduced-likelihood claim needs an executed discriminating test and cited evidence."
+      value: |
+        Repeat this entry for each credible alternative:
+        Alternative explanation and why it could produce the failure:
+        Predicted observation under that explanation; contrast with the preferred hypothesis:
+        Discriminating test actually performed; changed/fixed factors:
+        Actual result and counts; instrument coverage and limitations:
+        Exact supporting run/trace/log lines or recording timestamp:
+        Conclusion: excluded within tested conditions / likelihood reduced / still viable / supported / not tested or inconclusive.
+        Remaining uncertainty and next distinguishing test:
+        If untested, write Not performed, explain the constraint, and name the next test. Do not claim exclusion or invent results/artifacts.
+        Do not assert harness/network/model health from a single passing run or missing logs unless detection coverage is established.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: "Evidence index and supported claims"
+      description: "Cite sanitized uploads or approved restricted references. Bind evidence and exclusion claims to the same configuration and runs."
+      value: |
+        Artifact/run link or restricted reference; access owner:
+        Claim supported and exact log lines / recording timestamps:
+        Run/case, fixture/dataset, device pseudonym, and relevant event/trace IDs:
+        Matching revision/environment manifest:
+        UTC times and monotonic intervals/clock offsets when correlating systems:
+        Show initial state, action, and failure; include a matching passing/comparator artifact where useful.
+        Retention/expiry, access limits, or unavailable evidence requiring reviewer attention:
+    validations:
+      required: true
+  - type: upload
+    id: attachments
+    attributes:
+      label: "Sanitized run artifacts, recordings, screenshots, or logs"
+      description: "Optional: approved restricted references may be used above. Upload only de-identified supported files; sensitive or unsupported audio belongs in approved restricted storage. Removing an issue link may not delete the file."
+    validations:
+      required: false
+  - type: input
+    id: related_issues
+    attributes:
+      label: "Related failures / prior investigations"
+      description: "Link matching reports and relevant baseline/regression investigations; avoid one issue per failed job."
+      value: "Issue references and the matching or differing evidence"
+    validations:
+      required: false
+  - type: textarea
+    id: next_action
+    attributes:
+      label: "Remaining explanations and next test/action"
+      description: "Give an actionable next step without pretending the root cause is proven. The reviewer confirms acceptance and ownership."
+      value: |
+        Supported conclusions and their limits:
+        Still-viable explanations and evidence gaps:
+        Next discriminating test or engineering action:
+        Proposed owner/team and next review date:
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: |
+        𝗥𝗲𝘃𝗶𝗲𝘄, 𝗻𝗼𝘁 𝗮𝘂𝘁𝗼𝗺𝗮𝘁𝗶𝗰 𝗮𝗰𝗰𝗲𝗽𝘁𝗮𝗻𝗰𝗲: 𝗔 𝗺𝗮𝗶𝗻𝘁𝗮𝗶𝗻𝗲𝗿 𝘃𝗲𝗿𝗶𝗳𝗶𝗲𝘀 𝗰𝗼𝗺𝗽𝗮𝗿𝗶𝘀𝗼𝗻𝘀, 𝗰𝗼𝗻𝘁𝗿𝗼𝗹𝘀, 𝗮𝗿𝘁𝗶𝗳𝗮𝗰𝘁 𝗽𝗿𝗼𝘃𝗲𝗻𝗮𝗻𝗰𝗲, 𝗮𝗻𝗱 𝗲𝘅𝗰𝗹𝘂𝘀𝗶𝗼𝗻 𝗿𝗲𝗮𝘀𝗼𝗻𝗶𝗻𝗴.
+        𝗔 𝗳𝗮𝗶𝗹𝗲𝗱 𝗷𝗼𝗯 𝗼𝗿 𝗮 𝘀𝗲𝗹𝗳-𝗱𝗲𝗰𝗹𝗮𝗿𝗲𝗱 𝗶𝗻𝗮𝗯𝗶𝗹𝗶𝘁𝘆 𝘁𝗼 𝗿𝗲𝗽𝗿𝗼𝗱𝘂𝗰𝗲 𝗱𝗼𝗲𝘀 𝗻𝗼𝘁 𝗮𝘂𝘁𝗼𝗺𝗮𝘁𝗶𝗰𝗮𝗹𝗹𝘆 𝗲𝗻𝘁𝗲𝗿 𝘁𝗵𝗲 𝗲𝗻𝗴𝗶𝗻𝗲𝗲𝗿𝗶𝗻𝗴 𝗯𝗮𝗰𝗸𝗹𝗼𝗴.
+        𝗧𝗵𝗲 𝗵𝘂𝗺𝗮𝗻 𝗿𝗲𝘃𝗶𝗲𝘄 𝗽𝗼𝗹𝗶𝗰𝘆 𝗶𝗻 `.github/ISSUE_TEMPLATE/config.yml` 𝗱𝗲𝗳𝗶𝗻𝗲𝘀 𝗮𝗰𝗰𝗲𝗽𝘁𝗮𝗻𝗰𝗲, 𝘁𝗶𝗺𝗲-𝗯𝗼𝘂𝗻𝗱𝗲𝗱 𝗲𝘃𝗶𝗱𝗲𝗻𝗰𝗲 𝗿𝗲𝗾𝘂𝗲𝘀𝘁𝘀, 𝗿𝗲𝘃𝗶𝗲𝘄𝗲𝗿-𝗮𝗽𝗽𝗿𝗼𝘃𝗲𝗱 𝗲𝘅𝗰𝗲𝗽𝘁𝗶𝗼𝗻𝘀, 𝗮𝗻𝗱 𝗼𝗿𝗶𝗴𝗶𝗻𝗮𝗹-𝗰𝗮𝘀𝗲/𝗰𝗼𝗻𝘁𝗿𝗼𝗹/𝗿𝗲𝗴𝗿𝗲𝘀𝘀𝗶𝗼𝗻 𝘃𝗲𝗿𝗶𝗳𝗶𝗰𝗮𝘁𝗶𝗼𝗻 𝗯𝗲𝗳𝗼𝗿𝗲 𝗰𝗹𝗼𝘀𝗶𝗻𝗴 𝗮 𝗳𝗶𝘅.
